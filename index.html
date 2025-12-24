@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Arial;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+.card{
+  width:330px;
+  background:#0f0f0f;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.8);
+  text-align:center;
+  color:#fff;
+}
+
+#timer{
+  font-size:20px;
+  margin-bottom:18px;
+  color:#00d9ff;
+}
+
+input{
+  width:100%;
+  padding:13px;
+  margin-bottom:12px;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:13px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:#fff;
+  cursor:pointer;
+}
+
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div id="timer">جارٍ التحميل... 10</div>
+
+  <div id="form" class="hidden">
+    <input id="text1" placeholder="اكتب اسم المستخدم">
+    <input id="text2" placeholder="اكتب الرسالة">
+    <button id="send">إرسال</button>
+  </div>
+
+</div>
+
+<script>
+// ===== العداد =====
+let time = 10;
+let timer = document.getElementById("timer");
+let form = document.getElementById("form");
+
+let interval = setInterval(function(){
+  time--;
+  timer.innerText = "جارٍ التحميل... " + time;
+
+  if(time === 0){
+    clearInterval(interval);
+    timer.style.display = "none";
+    form.classList.remove("hidden");
+  }
+},1000);
+
+// ===== الإرسال =====
+document.getElementById("send").onclick = function(){
+
+  let user = document.getElementById("text1").value;
+  let msg  = document.getElementById("text2").value;
+
+  if(user === "" || msg === ""){
+    alert("من فضلك اكتب البيانات");
+    return;
+  }
+
+  let data = {
+    you: user,
+    name: msg
+  };
+
+  // إرسال ثابت إلى d/key (من غير اسم عشوائي)
+  fetch("https://dark-rat-3a913-default-rtdb.firebaseio.com/d/key.json",{
+    method:"PUT",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify(data)
+  })
+  .then(function(){
+    alert("تم الإرسال بنجاح");
+  })
+  .catch(function(){
+    alert("حصل خطأ في الإرسال");
+  });
+};
+</script>
+
+</body>
+</html>
